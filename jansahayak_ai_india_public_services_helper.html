@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanSahayak AI — India Public Services Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a8a',
+              900: '#0f2354',
+            },
+            saffron: {
+              500: '#f97316',
+              600: '#ea580c',
+            },
+            indiaGreen: {
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-navy-900">
+
+  <!-- Top Tricolor Accent -->
+  <div class="tricolor-bar w-full sticky top-0 z-50"></div>
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== 1. LOGIN SCREEN (PHONE + OTP) ==================== -->
+  <section id="login-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-50 via-blue-50/40 to-orange-50/30">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden animate-fade-in">
+      <!-- Header Banner -->
+      <div class="bg-navy-900 text-white px-6 py-7 text-center relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-saffron-500/20 blur-xl"></div>
+        <div class="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-indiaGreen-600/20 blur-xl"></div>
+        
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 mb-3 shadow-inner">
+          <i data-lucide="landmark" class="w-7 h-7 text-orange-400"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">JanSahayak AI</h1>
+        <p class="text-blue-200 text-sm mt-1">Simple English Guide to Indian Public Services</p>
+      </div>
+
+      <!-- Login Body -->
+      <div class="p-6 sm:p-8">
+        <!-- Step 1: Enter Phone Number -->
+        <div id="login-step-phone" class="space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Citizen Sign In</h2>
+            <p class="text-sm text-slate-500 mt-1">Enter your 10-digit mobile number to check schemes, eligibility, and application guides.</p>
+          </div>
+
+          <div>
+            <label for="phone-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number</label>
+            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 focus-within:bg-white focus-within:border-navy-800 focus-within:ring-2 focus-within:ring-blue-100 transition overflow-hidden">
+              <span class="px-3.5 py-3 text-slate-600 font-semibold bg-slate-100 border-r border-slate-200 select-none flex items-center gap-1.5">
+                <span class="text-base">🇮🇳</span> +91
+              </span>
+              <input
+                type="tel"
+                id="phone-input"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="98765 43210"
+                class="w-full px-3.5 py-3 text-base font-medium text-slate-900 bg-transparent focus:outline-none tracking-wider"
+              />
+            </div>
+            <p id="phone-error" class="text-xs text-red-600 font-medium mt-1.5 hidden">Please enter a valid 10-digit Indian mobile number.</p>
+          </div>
+
+          <button
+            id="send-otp-btn"
+            onclick="handleSendOTP()"
+            class="w-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-blue-900/15 transition flex items-center justify-center gap-2"
+          >
+            <span>Send Verification OTP</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-center gap-4 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-indiaGreen-600"></i> Free Citizen Helper</span>
+            <span class="flex items-center gap-1"><i data-lucide="languages" class="w-3.5 h-3.5 text-saffron-500"></i> Simple English</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Verify OTP -->
+        <div id="login-step-otp" class="space-y-5 hidden">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Verify Mobile Number</h2>
+              <p class="text-sm text-slate-500 mt-0.5">OTP sent to <span id="display-phone" class="font-semibold text-slate-800">+91 9876543210</span></p>
+            </div>
+            <button onclick="resetToPhoneStep()" class="text-xs font-semibold text-navy-800 hover:underline px-2 py-1 rounded-lg hover:bg-blue-50">
+              Change
+            </button>
+          </div>
+
+          <!-- Simulated OTP Helper Banner for Easy Testing -->
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3">
+            <div class="text-xs text-amber-900">
+              <span class="font-bold block">Demo Verification Code:</span>
+              <span id="demo-otp-value" class="font-mono text-base font-extrabold tracking-widest text-amber-800">482910</span>
+            </div>
+            <button
+              type="button"
+              onclick="autoFillOTP()"
+              class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition shrink-0"
+            >
+              Auto-fill OTP
+            </button>
+          </div>
+
+          <div>
+            <label for="otp-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Enter 6-Digit OTP</label>
+            <input
+              type="text"
+              id="otp-input"
+              maxlength="6"
+              inputmode="numeric"
+              placeholder="• • • • • •"
+              class="w-full px-4 py-3 text-center text-xl font-mono font-bold tracking-[0.4em] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-navy-800 focus:ring-2 focus:ring-blue-100 focus:outline-none transition"
+            />
+            <p id="otp-error" class="text-xs text-red-600 font-medium mt-1.5 hidden">Incorrect OTP. Please enter the 6-digit code shown above.</p>
+          </div>
+
+          <button
+            id="verify-otp-btn"
+            onclick="handleVerifyOTP()"
+            class="w-full py-3.5 px-4 rounded-xl bg-indiaGreen-600 hover:bg-indiaGreen-700 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-green-700/15 transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>Verify & Enter Portal</span>
+          </button>
+
+          <div class="text-center">
+            <button type="button" onclick="resendDemoOTP()" class="text-xs font-medium text-slate-500 hover:text-navy-800 transition">
+              Didn't receive code? <span class="underline font-semibold">Resend Demo OTP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN APPLICATION DASHBOARD ==================== -->
+  <div id="main-app" class="hidden flex-1 flex flex-col">
+    
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-[5px] z-40 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 text-orange-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg text-navy-900 leading-none">JanSahayak AI</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-orange-100 text-saffron-600">India</span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Simple Guide to Public Services & Welfare</p>
+          </div>
+        </div>
+
+        <!-- User Badge & Logout -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-indiaGreen-600"></span>
+            <span id="header-user-phone">+91 9876543210</span>
+          </div>
+          <button
+            onclick="handleLogout()"
+            class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1.5"
+            title="Sign Out"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="bg-slate-50/80 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto custom-scrollbar gap-2 py-2">
+          <button
+            id="tab-btn-browse"
+            onclick="switchTab('browse')"
+            class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition bg-navy-900 text-white shadow-sm"
+          >
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>1. All Public Services</span>
+          </button>
+          <button
+            id="tab-btn-finder"
+            onclick="switchTab('finder')"
+            class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-navy-900"
+          >
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>2. Find Services I Qualify For</span>
+            <span id="eligible-count-badge" class="hidden px-2 py-0.5 text-xs rounded-full bg-indiaGreen-600 text-white font-bold">0</span>
+          </button>
+          <button
+            id="tab-btn-ai"
+            onclick="switchTab('ai')"
+            class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-white hover:text-navy-900"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-saffron-500"></i>
+            <span>3. Ask AI Helper</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- ==================== TAB 1: BROWSE ALL PUBLIC SERVICES ==================== -->
+      <div id="view-browse" class="space-y-6 animate-fade-in">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-navy-900 via-blue-900 to-navy-800 rounded-2xl p-5 sm:p-7 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 class="text-xl sm:text-2xl font-bold">Explore Essential Public Services in India</h1>
+            <p class="text-blue-100 text-sm sm:text-base mt-1.5 leading-relaxed">
+              Click on any service below to read what it does in simple English, check who can apply, see required documents, and verify if you are eligible.
+            </p>
+          </div>
+          <button
+            onclick="switchTab('finder')"
+            class="px-5 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2 self-start md:self-center shrink-0"
+          >
+            <i data-lucide="search-check" class="w-4 h-4"></i>
+            <span>Don't know what to apply for? Check Here</span>
+          </button>
+        </div>
+
+        <!-- Search & Category Filters -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="relative">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="service-search-input"
+              oninput="renderServicesGrid()"
+              placeholder="Search services (e.g., Scholarship, Hospital, Ration, Farmer, Pension, Aadhaar, Loan)..."
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy-800 focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition"
+            />
+          </div>
+
+          <!-- Category Pills -->
+          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Service Cards populated by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="no-services-found" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-800">No matching public services found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try clearing your search or selecting "All Categories".</p>
+          <button onclick="resetBrowseFilters()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">
+            Show All Services
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: SMART ELIGIBILITY FINDER ==================== -->
+      <div id="view-finder" class="hidden space-y-6 animate-fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left Column: Citizen Details Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <div class="w-9 h-9 rounded-xl bg-orange-100 text-saffron-600 flex items-center justify-center">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Enter Your Details</h2>
+                <p class="text-xs text-slate-500">Find every government service you qualify for</p>
+              </div>
+            </div>
+
+            <form id="eligibility-form" onsubmit="handleFindAllEligible(event)" class="space-y-4 mt-5">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Your Age (Years) *</label>
+                  <input type="number" id="prof-age" min="1" max="110" required placeholder="e.g. 20"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Gender *</label>
+                  <select id="prof-gender" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-navy-800 focus:outline-none">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Main Occupation / Status *</label>
+                <select id="prof-occupation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-navy-800 focus:outline-none">
+                  <option value="Student">Student (School / College)</option>
+                  <option value="Farmer">Farmer / Agricultural Worker</option>
+                  <option value="Unorganized Worker">Unorganized Worker (Daily Wage / Street Vendor / Driver / Domestic Help)</option>
+                  <option value="Small Business">Small Business / Self-Employed / Shopkeeper</option>
+                  <option value="Homemaker">Homemaker</option>
+                  <option value="Unemployed">Unemployed / Job Seeker</option>
+                  <option value="Salaried">Salaried Employee</option>
+                  <option value="Senior Citizen">Retired / Senior Citizen</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Annual Family Income (₹) *</label>
+                  <input type="number" id="prof-income" min="0" step="5000" required placeholder="e.g. 150000"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 focus:ring-2 focus:ring-blue-100 focus:outline-none" />
+                  <span class="text-[11px] text-slate-400">Example: 150000 = ₹1.5 Lakh</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Social Category</label>
+                  <select id="prof-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-navy-800 focus:outline-none">
+                    <option value="General">General</option>
+                    <option value="OBC">OBC</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="Minority">Minority</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Current Education Level</label>
+                <select id="prof-education" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-navy-800 focus:outline-none">
+                  <option value="College">College / Diploma / University</option>
+                  <option value="School">School (Class 1 to 12)</option>
+                  <option value="Postgraduate">Postgraduate / Research</option>
+                  <option value="Not Studying">Not Currently Studying</option>
+                </select>
+              </div>
+
+              <!-- Helpful Quick Checkboxes -->
+              <div class="pt-1 space-y-2">
+                <span class="block text-xs font-semibold text-slate-700">Additional Household Details (Check all that apply):</span>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer p-2 rounded-lg hover:bg-slate-50 border border-slate-100">
+                  <input type="checkbox" id="prof-bpl" class="w-4 h-4 rounded text-navy-900 focus:ring-navy-800" />
+                  <span>Low-Income / BPL / Antyodaya Ration Card Holder</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer p-2 rounded-lg hover:bg-slate-50 border border-slate-100">
+                  <input type="checkbox" id="prof-no-house" class="w-4 h-4 rounded text-navy-900 focus:ring-navy-800" />
+                  <span>Family does not own a pucca (permanent) house</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer p-2 rounded-lg hover:bg-slate-50 border border-slate-100">
+                  <input type="checkbox" id="prof-girl-child" class="w-4 h-4 rounded text-navy-900 focus:ring-navy-800" />
+                  <span>Parent/Guardian of a girl child under 10 years</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer p-2 rounded-lg hover:bg-slate-50 border border-slate-100">
+                  <input type="checkbox" id="prof-disability" class="w-4 h-4 rounded text-navy-900 focus:ring-navy-800" />
+                  <span>Person with Benchmark Disability (40% or more)</span>
+                </label>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-indiaGreen-600 hover:bg-indiaGreen-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i>
+                  <span>Find All Eligible Services</span>
+                </button>
+                <button type="button" onclick="fillSampleStudentProfile()" class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition" title="Fill sample data to test">
+                  Try Sample
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Matched Eligible Services Output -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Initial Placeholder before submitting -->
+            <div id="finder-placeholder" class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-blue-50 text-navy-800 flex items-center justify-center mx-auto">
+                <i data-lucide="sparkles" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Not Sure Which Public Services You Can Use?</h3>
+              <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                Fill out your basic details on the left and click <strong>"Find All Eligible Services"</strong>. We will instantly match you with every scholarship, health scheme, pension, or welfare benefit you qualify for.
+              </p>
+            </div>
+
+            <!-- Results Container -->
+            <div id="finder-results" class="hidden space-y-4">
+              <!-- Summary Banner -->
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indiaGreen-600 text-white text-xs font-bold mb-2">
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Eligibility Report Ready
+                  </span>
+                  <h3 id="finder-summary-title" class="text-lg font-bold text-emerald-950">You qualify for 0 public services!</h3>
+                  <p id="finder-summary-subtitle" class="text-xs text-emerald-800 mt-0.5">Based on your age, occupation, and annual family income.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 bg-white px-3 py-2 rounded-xl border border-emerald-200 cursor-pointer shrink-0">
+                  <input type="checkbox" id="toggle-ineligible" onchange="renderFinderResults()" class="rounded text-navy-900" />
+                  <span>Also show non-eligible services</span>
+                </label>
+              </div>
+
+              <!-- Matched Cards List -->
+              <div id="finder-cards-list" class="space-y-3.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: BUILT-IN AI HELPER CHAT ==================== -->
+      <div id="view-ai" class="hidden max-w-4xl mx-auto animate-fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[72vh] min-h-[520px]">
+          <!-- Chat Header -->
+          <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                <i data-lucide="bot" class="w-5 h-5 text-orange-400"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base">JanSahayak AI Guide</h2>
+                <p class="text-xs text-blue-200">Ask any question about Indian government schemes in simple English</p>
+              </div>
+            </div>
+            <button onclick="clearChatHistory()" class="text-xs text-blue-200 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/10 transition">
+              Clear Chat
+            </button>
+          </div>
+
+          <!-- Quick Starter Prompts -->
+          <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+            <span class="text-xs font-semibold text-slate-500 shrink-0">Try asking:</span>
+            <button onclick="sendQuickPrompt('I am a college student and my family income is ₹1.5 lakh. What scholarships can I get?')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-navy-800 text-xs font-medium text-slate-700 whitespace-nowrap transition">
+              🎓 Student with ₹1.5L income
+            </button>
+            <button onclick="sendQuickPrompt('How do I get free hospital treatment up to ₹5 lakh under Ayushman Bharat?')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-navy-800 text-xs font-medium text-slate-700 whitespace-nowrap transition">
+              🏥 Ayushman Health Card
+            </button>
+            <button onclick="sendQuickPrompt('What documents are needed for a Ration Card or Aadhaar update?')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-navy-800 text-xs font-medium text-slate-700 whitespace-nowrap transition">
+              🪪 Ration & Aadhaar Docs
+            </button>
+            <button onclick="sendQuickPrompt('What schemes help farmers and small shopkeepers in India?')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-navy-800 text-xs font-medium text-slate-700 whitespace-nowrap transition">
+              🌾 Farmer & Business Help
+            </button>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 custom-scrollbar bg-slate-50/40">
+            <!-- Initial Welcome Message -->
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="bot" class="w-4 h-4 text-orange-400"></i>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 shadow-sm max-w-2xl leading-relaxed">
+                <p class="font-semibold text-slate-900 mb-1">Namaste! I am your JanSahayak AI Guide.</p>
+                <p>Tell me about your situation (for example: your age, job, student status, or family income) or ask how to apply for any Indian public service. I will explain everything in clear, simple English without confusing legal words.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2.5">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Type your question here in simple English..."
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:border-navy-800 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+            />
+            <button
+              type="submit"
+              id="chat-send-btn"
+              class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 shrink-0"
+            >
+              <span>Ask</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
+      <p><strong>JanSahayak AI</strong> — Educational Citizen Guide for Indian Public Services. Always verify final deadlines on official <code class="text-navy-800 font-semibold">.gov.in</code> portals or your nearest CSC / MeeSeva center.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. SERVICE DETAIL & INDIVIDUAL ELIGIBILITY MODAL ==================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-fade-in">
+      
+      <!-- Modal Top Header -->
+      <div class="bg-navy-900 text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span id="modal-category-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/15 text-orange-300 mb-2">
+            Category
+          </span>
+          <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">Service Name</h2>
+          <p id="modal-subtitle" class="text-xs sm:text-sm text-blue-200 mt-0.5">Ministry / Department</p>
+        </div>
+        <button onclick="closeServiceModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-6">
+        
+        <!-- Simple Description -->
+        <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-navy-900 flex items-center gap-2 mb-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-navy-800"></i>
+            <span>What This Service Helps With (Simple Summary)</span>
+          </h3>
+          <p id="modal-description" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Quick Individual Eligibility Checker Box -->
+        <div class="rounded-2xl border-2 border-orange-200 bg-orange-50/40 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-4 h-4 text-saffron-600"></i>
+                <span>Check If You Are Eligible for This Service</span>
+              </h3>
+              <p class="text-xs text-slate-600 mt-0.5">Test your details instantly against this scheme's rules.</p>
+            </div>
+            <button
+              id="modal-toggle-check-btn"
+              onclick="toggleModalQuickCheck()"
+              class="px-4 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-bold shadow-sm transition shrink-0"
+            >
+              Check My Eligibility
+            </button>
+          </div>
+
+          <!-- Inline Quick Eligibility Form inside Modal -->
+          <div id="modal-quick-check-panel" class="hidden mt-4 pt-4 border-t border-orange-200/80 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Your Age</label>
+                <input type="number" id="m-age" placeholder="e.g. 21" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Occupation / Role</label>
+                <select id="m-occupation" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Student">Student</option>
+                  <option value="Farmer">Farmer</option>
+                  <option value="Unorganized Worker">Unorganized Worker</option>
+                  <option value="Small Business">Small Business</option>
+                  <option value="Homemaker">Homemaker</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Salaried">Salaried</option>
+                  <option value="Senior Citizen">Senior Citizen</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Annual Family Income (₹)</label>
+                <input type="number" id="m-income" placeholder="e.g. 150000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Gender</label>
+                <select id="m-gender" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="flex items-center pt-4">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="m-special" class="rounded text-navy-900" />
+                  <span id="m-special-label">BPL / Ration Card / Special Condition Applies</span>
+                </label>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="runModalSingleEligibility()"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition"
+            >
+              Verify Eligibility Now
+            </button>
+
+            <!-- Result Box -->
+            <div id="modal-eligibility-result" class="hidden p-3.5 rounded-xl border text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Eligibility Rules & Required Documents (2-Column) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <i data-lucide="check-square" class="w-4 h-4 text-indiaGreen-600"></i>
+              <span>Who Can Apply (Eligibility)</span>
+            </h3>
+            <ul id="modal-eligibility-list" class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <i data-lucide="file-text" class="w-4 h-4 text-saffron-600"></i>
+              <span>Documents You Need</span>
+            </h3>
+            <ul id="modal-documents-list" class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Guide to Apply -->
+        <div>
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+            <i data-lucide="map-pin" class="w-4 h-4 text-navy-800"></i>
+            <span>Step-by-Step Guide to Apply</span>
+          </h3>
+          <ol id="modal-steps-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </ol>
+        </div>
+
+        <!-- Where to Get Help Box -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indiaGreen-700 block">Official Portal & Offline Help</span>
+            <p id="modal-portal-info" class="text-sm font-semibold text-slate-900 mt-0.5"></p>
+          </div>
+          <a
+            id="modal-portal-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-indiaGreen-600 hover:bg-indiaGreen-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center"
+          >
+            <span>Visit Official Website</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+  <script>
+    // 1. Comprehensive Dataset of Indian Public Services (in Simple, Everyday English)
+    const PUBLIC_SERVICES = [
+      {
+        id: "nsp-scholarships",
+        title: "National Scholarship Portal (NSP) & Student Aid",
+        category: "Scholarships & Education",
+        icon: "graduation-cap",
+        ministry: "Ministry of Electronics & IT / Ministry of Education",
+        shortDesc: "Money for school and college fees, books, and hostel expenses for deserving and low-income students.",
+        description: "The National Scholarship Portal (NSP) is a one-stop government website where school and college students can apply for central and state scholarships. It helps pay tuition fees, exam fees, books, and hostel costs directly into the student's bank account.",
+        eligibilityRules: [
+          "Must be an Indian citizen studying in School (Class 1–12), College, Diploma, or University.",
+          "Annual family income must generally be below ₹2,50,000 (₹2.5 Lakh) for most need-based schemes (up to ₹8 Lakh for certain merit schemes).",
+          "Must have scored at least 50% marks in the previous final examination.",
+          "Must have a bank account in the student's own name linked with Aadhaar."
+        ],
+        documents: [
+          "Aadhaar Card of the student",
+          "Valid Family Income Certificate (issued by Tehsildar/MRO)",
+          "Previous year's exam Mark Sheet",
+          "Current year School/College Fee Receipt & Bonafide Certificate",
+          "Caste / Minority / Disability Certificate (if applicable)",
+          "Student's Bank Passbook (Aadhaar-seeded)"
+        ],
+        steps: [
+          "Visit the official National Scholarship Portal (scholarships.gov.in) and complete One-Time Registration (OTR).",
+          "Log in with your OTR ID and fill in your academic, family income, and bank details carefully.",
+          "Upload clear scanned copies of your income certificate, mark sheet, and fee receipt.",
+          "Submit the form online, print a copy, and hand it to your school or college nodal officer for physical verification."
+        ],
+        portalName: "scholarships.gov.in (or your School/College Scholarship Desk)",
+        portalUrl: "https://scholarships.gov.in",
+        specialConditionLabel: "Scored 50%+ in last exam & enrolled in School/College",
+        checkEligibility: (p) => {
+          if (p.occupation !== "Student" && p.education === "Not Studying") {
+            return { eligible: false, reason: "You are listed as not currently studying. Scholarships require active enrollment in a school or college." };
+          }
+          if (p.age < 5 || p.age > 35) {
+            return { eligible: false, reason: `Age ${p.age} is outside the typical student scholarship age range (5 to 35 years).` };
+          }
+          if (p.income > 250000) {
+            return { eligible: false, reason: `Your family income (₹${p.income.toLocaleString('en-IN')}) exceeds the standard ₹2,50,000 limit for need-based scholarships.` };
+          }
+          return { eligible: true, reason: `You are a student with family income ₹${p.income.toLocaleString('en-IN')} (within the ₹2.5 Lakh limit).` };
+        }
+      },
+      {
+        id: "ayushman-bharat",
+        title: "Ayushman Bharat Health Card (PM-JAY)",
+        category: "Healthcare & Nutrition",
+        icon: "heart-pulse",
+        ministry: "National Health Authority (Govt. of India)",
+        shortDesc: "Free hospital treatment up to ₹5 Lakh per family every year at government and private hospitals.",
+        description: "Ayushman Bharat (PM-JAY) gives eligible families a free health card that covers up to ₹5,00,000 per year for serious hospital treatments, surgeries, medicines, and lab tests at thousands of empaneled government and private hospitals across India.",
+        eligibilityRules: [
+          "Low-income families listed in the SECC database or holding a BPL / Antyodaya Ration Card.",
+          "Senior citizens aged 70 years and above are eligible regardless of income under the expanded cover.",
+          "Unorganized workers and families with annual income generally under ₹2,50,000 (varies by state)."
+        ],
+        documents: [
+          "Aadhaar Card (linked to mobile number for OTP)",
+          "Ration Card / PM-JAY Family ID",
+          "Active Mobile Number"
+        ],
+        steps: [
+          "Visit beneficiary.nha.gov.in or download the 'Ayushman App' on your smartphone.",
+          "Log in with your mobile number and search your name using your Aadhaar or Ration Card number.",
+          "Complete e-KYC using Aadhaar OTP or face authentication.",
+          "Download your Ayushman Card and show it at any Ayushman-empaneled hospital for cashless treatment."
+        ],
+        portalName: "beneficiary.nha.gov.in (or nearest Ayushman Mitra / CSC Center)",
+        portalUrl: "https://beneficiary.nha.gov.in",
+        specialConditionLabel: "Hold BPL/Ration Card or Senior Citizen (70+)",
+        checkEligibility: (p) => {
+          if (p.age >= 70) {
+            return { eligible: true, reason: "Senior citizens aged 70+ qualify for Ayushman Bharat Vay Vandana health coverage." };
+          }
+          if (p.isBpl || p.income <= 250000) {
+            return { eligible: true, reason: `Your household qualifies based on low income (₹${p.income.toLocaleString('en-IN')}) / BPL ration status.` };
+          }
+          return { eligible: false, reason: `Annual income ₹${p.income.toLocaleString('en-IN')} is above the low-income threshold (unless you are 70+ years old).` };
+        }
+      },
+      {
+        id: "ration-card-nfsa",
+        title: "Ration Card & Free/Subsidized Food Grains (NFSA)",
+        category: "Healthcare & Nutrition",
+        icon: "wheat",
+        ministry: "Department of Food & Public Distribution",
+        shortDesc: "Get free or very low-cost monthly rice, wheat, and coarse grains from fair price ration shops.",
+        description: "Under the National Food Security Act (NFSA), eligible families receive a Ration Card that provides free or subsidized monthly staples (rice, wheat, pulses) from any government Fair Price Shop across India using 'One Nation One Ration Card'.",
+        eligibilityRules: [
+          "Must be a resident Indian household not already holding another state's active Ration Card.",
+          "Annual family income must be below the state's poverty/priority household limit (typically ₹1.5 Lakh to ₹2.5 Lakh).",
+          "No family member should be a high-income taxpayer or senior government officer."
+        ],
+        documents: [
+          "Aadhaar Cards of all family members",
+          "Address Proof (Electricity bill, Water bill, or Rent agreement)",
+          "Family Income Certificate",
+          "Passport-size photo of the head of the family"
+        ],
+        steps: [
+          "Visit your State Food & Civil Supplies portal or your nearest MeeSeva / CSC / Gram Sachivalayam center.",
+          "Select 'Apply for New Ration Card' and enter details of all family members.",
+          "Upload Aadhaar cards, address proof, and family income certificate.",
+          "After field verification by the local food inspector, download your e-Ration Card."
+        ],
+        portalName: "nfsa.gov.in (or nearest MeeSeva / CSC / Ration Office)",
+        portalUrl: "https://nfsa.gov.in",
+        specialConditionLabel: "Do not currently own an active Ration Card",
+        checkEligibility: (p) => {
+          if (p.income <= 250000 || p.isBpl) {
+            return { eligible: true, reason: `Your family income (₹${p.income.toLocaleString('en-IN')}) falls within Priority Household food security limits.` };
+          }
+          return { eligible: false, reason: `Families with annual income above ₹2,50,000 generally do not qualify for subsidized NFSA ration cards.` };
+        }
+      },
+      {
+        id: "aadhaar-services",
+        title: "Aadhaar Card Enrollment & Update Services",
+        category: "Identity & Documents",
+        icon: "fingerprint",
+        ministry: "UIDAI (Unique Identification Authority of India)",
+        shortDesc: "Essential 12-digit ID card needed for bank accounts, scholarships, pensions, and mobile SIMs.",
+        description: "Aadhaar is India's foundational identity card for every resident. You can enroll for a new Aadhaar for free, or update your address, mobile number, photo, or spelling mistakes online and at Aadhaar Seva Kendras.",
+        eligibilityRules: [
+          "Every resident of India (including newborn babies and children) is eligible.",
+          "No income, age, or category restriction."
+        ],
+        documents: [
+          "Proof of Identity (Passport, PAN Card, Voter ID, or School ID)",
+          "Proof of Address (Electricity/Water Bill, Bank Passbook, or Ration Card)",
+          "Birth Certificate (for children under 5 years)"
+        ],
+        steps: [
+          "For address updates: Log in at myaadhaar.uidai.gov.in using your Aadhaar OTP and upload address proof.",
+          "For mobile number link, biometrics, or new Aadhaar: Book an appointment at an Aadhaar Seva Kendra or Post Office.",
+          "Visit the center with original documents, complete biometric scan, and collect your acknowledgement slip.",
+          "Download your updated e-Aadhaar PDF online within 5–10 days."
+        ],
+        portalName: "myaadhaar.uidai.gov.in (or Post Office / Bank Aadhaar Center)",
+        portalUrl: "https://myaadhaar.uidai.gov.in",
+        specialConditionLabel: "Resident of India",
+        checkEligibility: (p) => {
+          return { eligible: true, reason: "Every resident of India of any age or income is eligible for Aadhaar enrollment and updates." };
+        }
+      },
+      {
+        id: "pm-kisan",
+        title: "PM-KISAN Samman Nidhi (Farmer Income Support)",
+        category: "Housing & Farmers",
+        icon: "sprout",
+        ministry: "Ministry of Agriculture & Farmers Welfare",
+        shortDesc: "₹6,000 per year sent directly to farmer families' bank accounts in three installments of ₹2,000.",
+        description: "PM-KISAN provides direct financial support of ₹6,000 every year (₹2,000 every 4 months) to landholding farmer families to help buy seeds, fertilizers, and farming supplies.",
+        eligibilityRules: [
+          "Must be a farmer family owning cultivable agricultural land in India.",
+          "Aadhaar must be linked to an active bank account (DBT enabled) and e-KYC completed.",
+          "Income tax payers, doctors, engineers, and regular government employees are excluded."
+        ],
+        documents: [
+          "Aadhaar Card",
+          "Land Ownership Records (Patta / Khatauni / Passbook)",
+          "Aadhaar-linked Bank Account Details",
+          "Mobile Number for e-KYC OTP"
+        ],
+        steps: [
+          "Go to pmkisan.gov.in and click 'New Farmer Registration' (or visit your nearest CSC / Village Revenue Officer).",
+          "Enter your Aadhaar number, mobile number, state, and land record details.",
+          "Complete mandatory e-KYC via Aadhaar OTP or biometric scan at a CSC center.",
+          "Once verified by state land officials, ₹2,000 installments arrive directly in your bank account."
+        ],
+        portalName: "pmkisan.gov.in (or Village Agriculture Officer / CSC)",
+        portalUrl: "https://pmkisan.gov.in",
+        specialConditionLabel: "Own cultivable agricultural land",
+        checkEligibility: (p) => {
+          if (p.age < 18) {
+            return { eligible: false, reason: "Applicant must be at least 18 years old with registered land records." };
+          }
+          if (p.occupation === "Farmer") {
+            return { eligible: true, reason: "You are a farmer aged 18+. Ensure your land records and Aadhaar e-KYC are updated." };
+          }
+          return { eligible: false, reason: `Your occupation is listed as '${p.occupation}'. PM-KISAN is specifically for landholding farmers.` };
+        }
+      },
+      {
+        id: "pm-awas-yojana",
+        title: "PM Awas Yojana — Housing for All (PMAY)",
+        category: "Housing & Farmers",
+        icon: "home",
+        ministry: "Ministry of Housing & Urban Affairs / Rural Development",
+        shortDesc: "Financial grant or home loan interest subsidy to build or buy your family's first permanent house.",
+        description: "Pradhan Mantri Awas Yojana (Urban & Gramin) helps families who do not own a permanent (pucca) house to build one with government financial assistance (₹1.20 Lakh to ₹2.50 Lakh subsidy depending on region).",
+        eligibilityRules: [
+          "The applicant's family must NOT own a pucca (all-weather permanent) house anywhere in India.",
+          "Annual household income must be under ₹3 Lakh (EWS) or ₹6 Lakh (LIG).",
+          "Applicant must be at least 18 years old."
+        ],
+        documents: [
+          "Aadhaar Cards of all adult family members",
+          "Family Income Certificate",
+          "Affidavit stating family does not own a pucca house",
+          "Bank Account Passbook & Land/Plot document (if building on own plot)"
+        ],
+        steps: [
+          "For Urban areas: Apply online at pmaymis.gov.in under 'Citizen Assessment' or visit your Municipal Office.",
+          "For Rural areas: Contact your Gram Panchayat / Gram Sachivalayam to check the PMAY-Gramin beneficiary list.",
+          "Submit Aadhaar, income proof, and bank details for geo-tagged house verification.",
+          "Funds are released in installments as construction progresses."
+        ],
+        portalName: "pmaymis.gov.in (or Gram Panchayat / Municipal Office)",
+        portalUrl: "https://pmaymis.gov.in",
+        specialConditionLabel: "Family does not own a pucca house",
+        checkEligibility: (p) => {
+          if (p.age < 18) {
+            return { eligible: false, reason: "Applicant must be at least 18 years old." };
+          }
+          if (!p.noHouse) {
+            return { eligible: false, reason: "PMAY is only for families who do not currently own a permanent (pucca) house." };
+          }
+          if (p.income > 600000) {
+            return { eligible: false, reason: `Family income (₹${p.income.toLocaleString('en-IN')}) exceeds the ₹6,00,000 limit for EWS/LIG housing assistance.` };
+          }
+          return { eligible: true, reason: "Your family does not own a pucca house and meets the income criteria for PMAY." };
+        }
+      },
+      {
+        id: "sukanya-samriddhi",
+        title: "Sukanya Samriddhi Yojana (Girl Child Savings)",
+        category: "Women & Child Welfare",
+        icon: "piggy-bank",
+        ministry: "Ministry of Finance (Post Office / Banks)",
+        shortDesc: "High-interest, tax-free government savings account for a girl child's higher education and future.",
+        description: "Sukanya Samriddhi Yojana (SSY) is a government-backed savings scheme for parents of a girl child. You can start with just ₹250 per year, earn one of the highest guaranteed interest rates (~8.2%), and withdraw tax-free for her college or marriage.",
+        eligibilityRules: [
+          "Account can be opened by parents or legal guardians for a girl child under 10 years of age.",
+          "Maximum of two accounts per family (one per girl child).",
+          "Minimum deposit is ₹250/year and maximum is ₹1,50,000/year."
+        ],
+        documents: [
+          "Girl Child's Birth Certificate",
+          "Parent/Guardian's Aadhaar Card & PAN Card",
+          "Address Proof of Parent/Guardian",
+          "Passport-size photographs"
+        ],
+        steps: [
+          "Visit any nearby India Post Office or authorized public/private bank branch.",
+          "Ask for the Sukanya Samriddhi Account opening form (Form-1).",
+          "Attach the girl child's birth certificate and parent's KYC documents along with an initial deposit (₹250 or more).",
+          "Collect your passbook and deposit any amount anytime via cash, cheque, or IPPB/online banking."
+        ],
+        portalName: "indiapost.gov.in (or any Post Office / Bank Branch)",
+        portalUrl: "https://www.indiapost.gov.in",
+        specialConditionLabel: "Parent/Guardian of a girl child under 10 years",
+        checkEligibility: (p) => {
+          if (p.hasGirlChild || (p.gender === "Female" && p.age < 10)) {
+            return { eligible: true, reason: "Eligible! An SSY account can be opened for a girl child under 10 years of age." };
+          }
+          return { eligible: false, reason: "This scheme requires a girl child under 10 years old in the family." };
+        }
+      },
+      {
+        id: "nsap-pensions",
+        title: "National Social Assistance Pensions (Old Age / Widow / Disability)",
+        category: "Financial & Pensions",
+        icon: "hand-coins",
+        ministry: "Ministry of Rural Development & State Welfare Depts",
+        shortDesc: "Monthly pension money sent directly to senior citizens, widows, and persons with disabilities.",
+        description: "Under NSAP and State Social Security Pension schemes, elderly citizens (60+), widows, and persons with severe disabilities from low-income households receive a monthly pension directly in their bank account.",
+        eligibilityRules: [
+          "Old Age Pension: Citizen aged 60 years or older from a BPL / low-income household.",
+          "Disability Pension: Citizen aged 18+ with 40% or more certified benchmark disability and low family income.",
+          "Widow Pension: Widowed woman aged 18+ from a low-income household."
+        ],
+        documents: [
+          "Aadhaar Card & Age Proof",
+          "BPL Ration Card / Income Certificate",
+          "Disability Certificate / UDID Card (for disability pension)",
+          "Aadhaar-linked Bank Passbook"
+        ],
+        steps: [
+          "Visit your Gram Panchayat / Ward Secretariat / MeeSeva / CSC center or nsap.nic.in.",
+          "Fill out the Social Security Pension form for Old Age, Widow, or Disability.",
+          "Submit copies of Aadhaar, income/BPL proof, and UDID/disability certificate if applicable.",
+          "After verification, monthly pension is credited directly to your bank account."
+        ],
+        portalName: "nsap.nic.in (or Gram Sachivalayam / Municipal Ward Office)",
+        portalUrl: "https://nsap.nic.in",
+        specialConditionLabel: "Senior Citizen (60+) or Person with 40%+ Disability",
+        checkEligibility: (p) => {
+          const lowIncome = p.isBpl || p.income <= 200000;
+          if (!lowIncome) {
+            return { eligible: false, reason: `Annual income ₹${p.income.toLocaleString('en-IN')} exceeds the BPL/low-income pension limit (₹2,00,000).` };
+          }
+          if (p.age >= 60) {
+            return { eligible: true, reason: `You are ${p.age} years old and meet the low-income criteria for Old Age Pension.` };
+          }
+          if (p.hasDisability && p.age >= 18) {
+            return { eligible: true, reason: "You qualify for Disability Pension based on your disability status and income." };
+          }
+          return { eligible: false, reason: "Social security pensions require age 60+ (Old Age), 40%+ disability, or widow status." };
+        }
+      },
+      {
+        id: "pm-mudra",
+        title: "PM Mudra Yojana (Small Business & Shop Loans)",
+        category: "Financial & Pensions",
+        icon: "store",
+        ministry: "Ministry of Finance (Govt. of India)",
+        shortDesc: "Collateral-free business loans up to ₹10 Lakh to start or grow a shop, workshop, or small business.",
+        description: "Pradhan Mantri Mudra Yojana (PMMY) helps small shopkeepers, street vendors, tailors, mechanics, and micro-entrepreneurs get business loans without needing property collateral: Shishu (up to ₹50,000), Kishore (₹50k–₹5L), and Tarun (₹5L–₹10L).",
+        eligibilityRules: [
+          "Any Indian citizen aged 18 to 65 years with a small business plan or existing micro-enterprise.",
+          "Must not be a previous bank loan defaulter.",
+          "No third-party guarantor or property collateral required."
+        ],
+        documents: [
+          "Aadhaar Card & PAN Card",
+          "Address Proof",
+          "Simple Business Plan / Quotation of machinery or stock to buy",
+          "Last 6 months Bank Statement (if existing business)"
+        ],
+        steps: [
+          "Prepare a simple 1-page summary of your small business or shop requirement.",
+          "Apply online via udyamimitra.in or visit your nearest Public/Private Bank or Microfinance branch.",
+          "Fill out the Mudra Loan application form and submit KYC + business details.",
+          "Once approved by the bank, funds are disbursed to your business account."
+        ],
+        portalName: "udyamimitra.in / mudra.org.in (or any Bank Branch)",
+        portalUrl: "https://www.mudra.org.in",
+        specialConditionLabel: "Planning to start or expand a small business",
+        checkEligibility: (p) => {
+          if (p.age < 18 || p.age > 65) {
+            return { eligible: false, reason: `Applicant age (${p.age}) must be between 18 and 65 years.` };
+          }
+          if (p.occupation === "Small Business" || p.occupation === "Unorganized Worker" || p.occupation === "Unemployed") {
+            return { eligible: true, reason: `As a ${p.occupation} aged ${p.age}, you can apply for collateral-free Mudra loans to start or expand a business.` };
+          }
+          return { eligible: false, reason: `Mudra loans are meant for small business owners, self-employed workers, or job seekers starting a business.` };
+        }
+      },
+      {
+        id: "e-shram",
+        title: "e-Shram Card (Unorganized Workers Portal)",
+        category: "Financial & Pensions",
+        icon: "hard-hat",
+        ministry: "Ministry of Labour & Employment",
+        shortDesc: "Free national ID card for unorganized workers with ₹2 Lakh accident insurance and welfare access.",
+        description: "The e-Shram Card gives construction workers, street vendors, drivers, domestic workers, tailors, and gig workers a 12-digit Universal Account Number (UAN), ₹2,00,000 accidental insurance cover, and priority access to government relief schemes.",
+        eligibilityRules: [
+          "Must be an unorganized worker aged between 16 and 59 years.",
+          "Must NOT be a member of EPFO, ESIC, or an income tax payer."
+        ],
+        documents: [
+          "Aadhaar Card",
+          "Mobile Number linked with Aadhaar",
+          "Active Bank Account Number & IFSC Code"
+        ],
+        steps: [
+          "Visit register.eshram.gov.in or your nearest Common Service Centre (CSC).",
+          "Enter your Aadhaar-linked mobile number and verify with OTP.",
+          "Fill in your address, occupation type, and bank account details.",
+          "Download and print your free e-Shram Card immediately."
+        ],
+        portalName: "eshram.gov.in (or nearest CSC Center)",
+        portalUrl: "https://eshram.gov.in",
+        specialConditionLabel: "Not covered under EPFO / ESIC",
+        checkEligibility: (p) => {
+          if (p.age < 16 || p.age > 59) {
+            return { eligible: false, reason: `e-Shram is for workers aged 16 to 59 years (your age: ${p.age}).` };
+          }
+          if (p.occupation === "Unorganized Worker" || p.occupation === "Farmer" || p.occupation === "Homemaker") {
+            return { eligible: true, reason: `You qualify for a free e-Shram Card and ₹2 Lakh accident insurance cover.` };
+          }
+          return { eligible: false, reason: `e-Shram is specifically for unorganized sector workers (daily wage, drivers, vendors, etc.).` };
+        }
+      },
+      {
+        id: "pm-ujjwala",
+        title: "PM Ujjwala Yojana (Free LPG Gas Connection)",
+        category: "Women & Child Welfare",
+        icon: "flame",
+        ministry: "Ministry of Petroleum & Natural Gas",
+        shortDesc: "Deposit-free LPG gas connection, first refill, and stove support for women from low-income homes.",
+        description: "Pradhan Mantri Ujjwala Yojana provides clean cooking gas (LPG) connections without security deposit to adult women from poor households so families do not have to cook with harmful firewood or coal smoke.",
+        eligibilityRules: [
+          "Applicant must be an adult woman (18 years or older).",
+          "Household must belong to BPL / SECC / Antyodaya / low-income category.",
+          "No one in the household should already have an LPG connection."
+        ],
+        documents: [
+          "Woman Applicant's Aadhaar Card",
+          "Ration Card / BPL Certificate",
+          "Bank Passbook of the woman applicant",
+          "Passport-size photo"
+        ],
+        steps: [
+          "Visit pmuy.gov.in or walk into your nearest Indane, HP Gas, or Bharatgas distributor.",
+          "Fill out the Ujjwala KYC application form and choose your cylinder size (14.2 kg or 5 kg).",
+          "Submit Aadhaar, Ration Card, and Bank Passbook copies.",
+          "After address verification, receive your gas connection and subsidy directly in your bank account."
+        ],
+        portalName: "pmuy.gov.in (or nearest LPG Gas Agency)",
+        portalUrl: "https://www.pmuy.gov.in",
+        specialConditionLabel: "Household does not already have an LPG connection",
+        checkEligibility: (p) => {
+          if (p.gender !== "Female") {
+            return { eligible: false, reason: "PM Ujjwala gas connections are issued strictly in the name of an adult woman (18+) in the household." };
+          }
+          if (p.age < 18) {
+            return { eligible: false, reason: "Applicant must be at least 18 years old." };
+          }
+          if (p.isBpl || p.income <= 200000) {
+            return { eligible: true, reason: "As an adult woman from a low-income/BPL household, you qualify if your home lacks an LPG connection." };
+          }
+          return { eligible: false, reason: `Annual income ₹${p.income.toLocaleString('en-IN')} exceeds the low-income limit for free Ujjwala connections.` };
+        }
+      },
+      {
+        id: "passport-seva",
+        title: "Passport Seva (New Passport & Renewal)",
+        category: "Identity & Documents",
+        icon: "plane",
+        ministry: "Ministry of External Affairs",
+        shortDesc: "Apply online for an Indian Passport for international travel, overseas jobs, or foreign studies.",
+        description: "Passport Seva is the official service for getting a fresh Indian passport, renewing an expiring passport, or getting a Tatkaal (urgent) passport through Passport Seva Kendras (PSK) and Post Office PSKs.",
+        eligibilityRules: [
+          "Any Indian citizen (children and adults) can apply.",
+          "Must have valid identity, address, and date-of-birth documents."
+        ],
+        documents: [
+          "Aadhaar Card / Voter ID / PAN Card",
+          "Address Proof (Electricity bill, Bank statement, or Aadhaar)",
+          "Date of Birth Proof (Birth Certificate or 10th Mark Sheet)",
+          "10th Pass Certificate (for ECNR / non-ECR status)"
+        ],
+        steps: [
+          "Register on passportindia.gov.in and fill out the 'Fresh Passport / Re-issue' application form.",
+          "Pay the standard fee online (₹1,500 for normal 36-page adult passport) and book a PSK appointment.",
+          "Visit the Passport Seva Kendra with original documents for photo and biometric verification.",
+          "Complete local police verification; your passport arrives by Speed Post."
+        ],
+        portalName: "passportindia.gov.in (or nearest Post Office PSK)",
+        portalUrl: "https://www.passportindia.gov.in",
+        specialConditionLabel: "Indian Citizen",
+        checkEligibility: (p) => {
+          return { eligible: true, reason: "All Indian citizens are eligible to apply for a fresh passport or renewal." };
+        }
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Scholarships & Education",
+      "Healthcare & Nutrition",
+      "Identity & Documents",
+      "Financial & Pensions",
+      "Housing & Farmers",
+      "Women & Child Welfare"
+    ];
+
+    // App State
+    let currentUserPhone = "";
+    let generatedOTP = "";
+    let selectedCategory = "All";
+    let activeModalService = null;
+    let savedCitizenProfile = null;
+
+    // Initialize Icons on Load
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderCategoryFilters();
+      renderServicesGrid();
+
+      // Enter key listener for phone & otp inputs
+      document.getElementById("phone-input").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleSendOTP();
+      });
+      document.getElementById("otp-input").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleVerifyOTP();
+      });
+    });
+
+    // Toast Helper (Replaces alert())
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-indiaGreen-700 text-white border-green-800",
+        error: "bg-red-600 text-white border-red-700",
+        info: "bg-navy-900 text-white border-blue-950"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 animate-fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4500);
+    }
+
+    // ==================== AUTHENTICATION (PHONE + OTP) ====================
+    function generateSixDigitOTP() {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    function handleSendOTP() {
+      const phoneInput = document.getElementById("phone-input");
+      const errorEl = document.getElementById("phone-error");
+      const cleaned = phoneInput.value.replace(/\D/g, "");
+
+      if (!/^[6-9]\d{9}$/.test(cleaned)) {
+        errorEl.classList.remove("hidden");
+        phoneInput.focus();
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      currentUserPhone = cleaned;
+      generatedOTP = generateSixDigitOTP();
+
+      document.getElementById("display-phone").textContent = `+91 ${cleaned.slice(0, 5)} ${cleaned.slice(5)}`;
+      document.getElementById("demo-otp-value").textContent = generatedOTP;
+      document.getElementById("otp-input").value = "";
+      document.getElementById("otp-error").classList.add("hidden");
+
+      document.getElementById("login-step-phone").classList.add("hidden");
+      document.getElementById("login-step-otp").classList.remove("hidden");
+      document.getElementById("otp-input").focus();
+
+      showToast(`Demo OTP ${generatedOTP} sent to +91 ${cleaned}`, "info");
+    }
+
+    function autoFillOTP() {
+      document.getElementById("otp-input").value = generatedOTP;
+      document.getElementById("otp-error").classList.add("hidden");
+    }
+
+    function resendDemoOTP() {
+      generatedOTP = generateSixDigitOTP();
+      document.getElementById("demo-otp-value").textContent = generatedOTP;
+      document.getElementById("otp-input").value = "";
+      showToast(`New Demo OTP generated: ${generatedOTP}`, "info");
+    }
+
+    function resetToPhoneStep() {
+      document.getElementById("login-step-otp").classList.add("hidden");
+      document.getElementById("login-step-phone").classList.remove("hidden");
+    }
+
+    function handleVerifyOTP() {
+      const entered = document.getElementById("otp-input").value.trim();
+      const errorEl = document.getElementById("otp-error");
+
+      if (entered !== generatedOTP) {
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      document.getElementById("header-user-phone").textContent = `+91 ${currentUserPhone.slice(0, 5)} ${currentUserPhone.slice(5)}`;
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("main-app").classList.remove("hidden");
+      lucide.createIcons();
+      showToast("Welcome to JanSahayak AI! Signed in successfully.", "success");
+    }
+
+    function handleLogout() {
+      currentUserPhone = "";
+      generatedOTP = "";
+      document.getElementById("phone-input").value = "";
+      document.getElementById("otp-input").value = "";
+      resetToPhoneStep();
+      document.getElementById("main-app").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      showToast("You have been logged out safely.", "info");
+    }
+
+    // ==================== NAVIGATION TABS ====================
+    function switchTab(tabName) {
+      const views = ["browse", "finder", "ai"];
+      views.forEach((v) => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const btnEl = document.getElementById(`tab-btn-${v}`);
+        if (v === tabName) {
+          viewEl.classList.remove("hidden");
+          btnEl.classList.add("bg-navy-900", "text-white", "shadow-sm");
+          btnEl.classList.remove("text-slate-600", "hover:bg-white", "hover:text-navy-900");
+        } else {
+          viewEl.classList.add("hidden");
+          btnEl.classList.remove("bg-navy-900", "text-white", "shadow-sm");
+          btnEl.classList.add("text-slate-600", "hover:bg-white", "hover:text-navy-900");
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 1: BROWSE PUBLIC SERVICES ====================
+    function renderCategoryFilters() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === selectedCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+              active
+                ? "bg-navy-900 text-white border-navy-900 shadow-xs"
+                : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryFilters();
+      renderServicesGrid();
+    }
+
+    function resetBrowseFilters() {
+      selectedCategory = "All";
+      document.getElementById("service-search-input").value = "";
+      renderCategoryFilters();
+      renderServicesGrid();
+    }
+
+    function renderServicesGrid() {
+      const query = document.getElementById("service-search-input").value.toLowerCase().trim();
+      const grid = document.getElementById("services-grid");
+      const emptyState = document.getElementById("no-services-found");
+
+      const filtered = PUBLIC_SERVICES.filter((s) => {
+        const matchesCat = selectedCategory === "All" || s.category === selectedCategory;
+        const matchesQuery =
+          !query ||
+          s.title.toLowerCase().includes(query) ||
+          s.shortDesc.toLowerCase().includes(query) ||
+          s.category.toLowerCase().includes(query) ||
+          s.description.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map((s) => {
+          // If citizen already entered profile, show subtle eligibility pill on card
+          let badgeHtml = "";
+          if (savedCitizenProfile) {
+            const check = s.checkEligibility(savedCitizenProfile);
+            badgeHtml = check.eligible
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-indiaGreen-700 text-[11px] font-bold">✅ Eligible</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium">Not Eligible</span>`;
+          }
+
+          return `
+            <div
+              onclick="openServiceModal('${s.id}')"
+              class="group bg-white rounded-2xl border border-slate-200 hover:border-navy-800 p-5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="w-11 h-11 rounded-xl bg-blue-50 group-hover:bg-navy-900 text-navy-900 group-hover:text-white flex items-center justify-center transition shrink-0">
+                    <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                      ${s.category}
+                    </span>
+                    ${badgeHtml}
+                  </div>
+                </div>
+
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-navy-900 leading-snug mb-2">
+                  ${s.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  ${s.shortDesc}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-navy-800 group-hover:text-saffron-600 transition">
+                <span>View Eligibility & Apply Guide</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      lucide.createIcons();
+    }
+
+    // ==================== SERVICE DETAIL & INDIVIDUAL ELIGIBILITY MODAL ====================
+    function openServiceModal(serviceId) {
+      const service = PUBLIC_SERVICES.find((s) => s.id === serviceId);
+      if (!service) return;
+      activeModalService = service;
+
+      document.getElementById("modal-category-badge").textContent = service.category;
+      document.getElementById("modal-title").textContent = service.title;
+      document.getElementById("modal-subtitle").textContent = service.ministry;
+      document.getElementById("modal-description").textContent = service.description;
+
+      // Populate Eligibility Rules
+      document.getElementById("modal-eligibility-list").innerHTML = service.eligibilityRules
+        .map(
+          (rule) => `
+          <li class="flex items-start gap-2">
+            <span class="text-indiaGreen-600 font-bold mt-0.5">✓</span>
+            <span>${rule}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      // Populate Required Documents
+      document.getElementById("modal-documents-list").innerHTML = service.documents
+        .map(
+          (doc) => `
+          <li class="flex items-start gap-2">
+            <span class="text-saffron-500 font-bold mt-0.5">•</span>
+            <span>${doc}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      // Populate Steps
+      document.getElementById("modal-steps-list").innerHTML = service.steps
+        .map(
+          (step, idx) => `
+          <li class="flex items-start gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+              ${idx + 1}
+            </span>
+            <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">${step}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      document.getElementById("modal-portal-info").textContent = service.portalName;
+      document.getElementById("modal-portal-link").href = service.portalUrl;
+      document.getElementById("m-special-label").textContent = service.specialConditionLabel;
+
+      // Reset or prefill modal quick eligibility checker
+      const panel = document.getElementById("modal-quick-check-panel");
+      const resBox = document.getElementById("modal-eligibility-result");
+      resBox.classList.add("hidden");
+
+      if (savedCitizenProfile) {
+        document.getElementById("m-age").value = savedCitizenProfile.age;
+        document.getElementById("m-occupation").value = savedCitizenProfile.occupation;
+        document.getElementById("m-income").value = savedCitizenProfile.income;
+        document.getElementById("m-gender").value = savedCitizenProfile.gender;
+        document.getElementById("m-special").checked =
+          savedCitizenProfile.isBpl ||
+          savedCitizenProfile.noHouse ||
+          savedCitizenProfile.hasGirlChild ||
+          savedCitizenProfile.hasDisability;
+        panel.classList.remove("hidden");
+        runModalSingleEligibility();
+      } else {
+        panel.classList.add("hidden");
+      }
+
+      document.getElementById("service-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeServiceModal() {
+      document.getElementById("service-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+      activeModalService = null;
+    }
+
+    function toggleModalQuickCheck() {
+      const panel = document.getElementById("modal-quick-check-panel");
+      panel.classList.toggle("hidden");
+    }
+
+    function runModalSingleEligibility() {
+      if (!activeModalService) return;
+      const age = parseInt(document.getElementById("m-age").value, 10);
+      const income = parseInt(document.getElementById("m-income").value, 10);
+      const occupation = document.getElementById("m-occupation").value;
+      const gender = document.getElementById("m-gender").value;
+      const special = document.getElementById("m-special").checked;
+
+      const resBox = document.getElementById("modal-eligibility-result");
+
+      if (isNaN(age) || age <= 0 || isNaN(income) || income < 0) {
+        resBox.className = "p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-medium";
+        resBox.textContent = "Please enter your valid Age and Annual Family Income to check eligibility.";
+        resBox.classList.remove("hidden");
+        return;
+      }
+
+      const tempProfile = {
+        age,
+        income,
+        occupation,
+        gender,
+        education: occupation === "Student" ? "College" : "Not Studying",
+        isBpl: special,
+        noHouse: special,
+        hasGirlChild: special,
+        hasDisability: special
+      };
+
+      const result = activeModalService.checkEligibility(tempProfile);
+      resBox.classList.remove("hidden");
+
+      if (result.eligible) {
+        resBox.className = "p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs sm:text-sm";
+        resBox.innerHTML = `
+          <div class="font-bold text-indiaGreen-700 flex items-center gap-1.5 mb-1">
+            <span>✅ Yes! You Appear Eligible for This Service</span>
+          </div>
+          <p class="text-emerald-900">${result.reason}</p>
+        `;
+      } else {
+        resBox.className = "p-3.5 rounded-xl border border-red-200 bg-red-50 text-red-950 text-xs sm:text-sm";
+        resBox.innerHTML = `
+          <div class="font-bold text-red-700 flex items-center gap-1.5 mb-1">
+            <span>❌ You May Not Be Eligible</span>
+          </div>
+          <p class="text-red-900">${result.reason}</p>
+        `;
+      }
+    }
+
+    // ==================== TAB 2: SMART ELIGIBILITY FINDER (ALL SERVICES) ====================
+    function fillSampleStudentProfile() {
+      document.getElementById("prof-age").value = 20;
+      document.getElementById("prof-gender").value = "Female";
+      document.getElementById("prof-occupation").value = "Student";
+      document.getElementById("prof-income").value = 150000;
+      document.getElementById("prof-category").value = "OBC";
+      document.getElementById("prof-education").value = "College";
+      document.getElementById("prof-bpl").checked = true;
+      document.getElementById("prof-no-house").checked = false;
+      document.getElementById("prof-girl-child").checked = false;
+      document.getElementById("prof-disability").checked = false;
+      showToast("Sample student details filled! Click 'Find All Eligible Services'.", "info");
+    }
+
+    function handleFindAllEligible(event) {
+      event.preventDefault();
+      const age = parseInt(document.getElementById("prof-age").value, 10);
+      const income = parseInt(document.getElementById("prof-income").value, 10);
+
+      if (isNaN(age) || isNaN(income)) {
+        showToast("Please enter valid Age and Annual Family Income.", "error");
+        return;
+      }
+
+      savedCitizenProfile = {
+        age,
+        gender: document.getElementById("prof-gender").value,
+        occupation: document.getElementById("prof-occupation").value,
+        income,
+        category: document.getElementById("prof-category").value,
+        education: document.getElementById("prof-education").value,
+        isBpl: document.getElementById("prof-bpl").checked,
+        noHouse: document.getElementById("prof-no-house").checked,
+        hasGirlChild: document.getElementById("prof-girl-child").checked,
+        hasDisability: document.getElementById("prof-disability").checked
+      };
+
+      renderFinderResults();
+      renderServicesGrid(); // Also update badges on Browse tab
+      showToast("Eligibility matched across all Indian public services!", "success");
+    }
+
+    function renderFinderResults() {
+      if (!savedCitizenProfile) return;
+
+      document.getElementById("finder-placeholder").classList.add("hidden");
+      document.getElementById("finder-results").classList.remove("hidden");
+
+      const showIneligible = document.getElementById("toggle-ineligible").checked;
+      const evaluated = PUBLIC_SERVICES.map((service) => ({
+        service,
+        result: service.checkEligibility(savedCitizenProfile)
+      }));
+
+      const eligibleItems = evaluated.filter((item) => item.result.eligible);
+      const ineligibleItems = evaluated.filter((item) => !item.result.eligible);
+
+      // Update Tab Badge & Summary
+      const badge = document.getElementById("eligible-count-badge");
+      badge.textContent = eligibleItems.length;
+      badge.classList.remove("hidden");
+
+      document.getElementById("finder-summary-title").textContent =
+        `Good news! You qualify for ${eligibleItems.length} out of ${PUBLIC_SERVICES.length} public services.`;
+      document.getElementById("finder-summary-subtitle").textContent =
+        `Profile: ${savedCitizenProfile.age} yrs • ${savedCitizenProfile.gender} • ${savedCitizenProfile.occupation} • Income ₹${savedCitizenProfile.income.toLocaleString("en-IN")}/yr`;
+
+      const displayList = showIneligible ? [...eligibleItems, ...ineligibleItems] : eligibleItems;
+
+      const listContainer = document.getElementById("finder-cards-list");
+      if (displayList.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-600">
+            No specific income-based schemes matched right now, though universal services like Aadhaar and Passport are always available. Toggle "Also show non-eligible services" to see why.
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = displayList
+        .map(({ service, result }) => {
+          if (result.eligible) {
+            return `
+              <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-indiaGreen-700 text-xs font-bold">✅ Eligible</span>
+                    <span class="text-xs font-semibold text-slate-500">${service.category}</span>
+                  </div>
+                  <h4 class="text-base font-bold text-slate-900">${service.title}</h4>
+                  <p class="text-xs sm:text-sm text-emerald-900 bg-emerald-50/70 px-3 py-1.5 rounded-lg border border-emerald-100">
+                    <strong>Why you qualify:</strong> ${result.reason}
+                  </p>
+                </div>
+                <button
+                  onclick="openServiceModal('${service.id}')"
+                  class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shrink-0 self-start sm:self-center flex items-center gap-1.5"
+                >
+                  <span>How to Apply</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 opacity-80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">❌ Not Eligible</span>
+                    <span class="text-xs text-slate-500">${service.category}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-700">${service.title}</h4>
+                  <p class="text-xs text-slate-600"><strong>Reason:</strong> ${result.reason}</p>
+                </div>
+                <button
+                  onclick="openServiceModal('${service.id}')"
+                  class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition shrink-0 self-start sm:self-center"
+                >
+                  View Details
+                </button>
+              </div>
+            `;
+          }
+        })
+        .join("");
+
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 3: BUILT-IN AI HELPER (GEMINI + SMART FALLBACK) ====================
+    function sendQuickPrompt(text) {
+      document.getElementById("chat-input").value = text;
+      handleChatSubmit(new Event("submit"));
+    }
+
+    function clearChatHistory() {
+      const chatBox = document.getElementById("chat-messages");
+      chatBox.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="bot" class="w-4 h-4 text-orange-400"></i>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 shadow-sm max-w-2xl leading-relaxed">
+            <p class="font-semibold text-slate-900 mb-1">Chat cleared! How can I help you today?</p>
+            <p>Ask me about scholarships, health insurance, pensions, ration cards, or tell me your details so I can suggest the right services.</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    async function handleChatSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("chat-input");
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      inputEl.value = "";
+      appendUserMessage(userText);
+      const loadingId = appendBotLoading();
+
+      try {
+        const reply = await fetchGeminiHelperResponse(userText);
+        replaceBotLoading(loadingId, reply);
+      } catch (err) {
+        const fallbackReply = generateSmartLocalReply(userText);
+        replaceBotLoading(loadingId, fallbackReply);
+      }
+    }
+
+    function appendUserMessage(text) {
+      const chatBox = document.getElementById("chat-messages");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "flex items-start justify-end gap-3 animate-fade-in";
+      msgDiv.innerHTML = `
+        <div class="bg-navy-900 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-xl shadow-sm leading-relaxed">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function appendBotLoading() {
+      const chatBox = document.getElementById("chat-messages");
+      const id = "bot-msg-" + Date.now();
+      const msgDiv = document.createElement("div");
+      msgDiv.id = id;
+      msgDiv.className = "flex items-start gap-3 animate-fade-in";
+      msgDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="bot" class="w-4 h-4 text-orange-400"></i>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-500 shadow-sm flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-saffron-500 animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-navy-800 animate-bounce" style="animation-delay: 0.15s"></span>
+          <span class="w-2 h-2 rounded-full bg-indiaGreen-600 animate-bounce" style="animation-delay: 0.3s"></span>
+          <span class="text-xs font-medium ml-1">Finding the best public service guidance...</span>
+        </div>
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      lucide.createIcons();
+      return id;
+    }
+
+    function replaceBotLoading(id, htmlText) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="bot" class="w-4 h-4 text-orange-400"></i>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 shadow-sm max-w-2xl leading-relaxed space-y-2">
+          ${formatBotText(htmlText)}
+        </div>
+      `;
+      const chatBox = document.getElementById("chat-messages");
+      chatBox.scrollTop = chatBox.scrollHeight;
+      lucide.createIcons();
+    }
+
+    async function fetchGeminiHelperResponse(userQuery) {
+      const apiKey = ""; // Runtime-provided API key
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const profileContext = savedCitizenProfile
+        ? `Citizen saved profile: Age ${savedCitizenProfile.age}, Gender ${savedCitizenProfile.gender}, Occupation ${savedCitizenProfile.occupation}, Annual Family Income ₹${savedCitizenProfile.income}, Category ${savedCitizenProfile.category}.`
+        : "Citizen has not filled out their profile yet.";
+
+      const systemPrompt = `You are JanSahayak AI, a helpful, warm, and trustworthy guide for Indian public services and government welfare schemes.
+Rules:
+1. Always respond in very simple, everyday English that anyone can understand. Avoid heavy legal or bureaucratic jargon.
+2. Focus strictly on Indian government public services (like National Scholarship Portal, Ayushman Bharat PM-JAY, Ration Card NFSA, Aadhaar, PM-KISAN, PM Awas Yojana, Sukanya Samriddhi, NSAP Pensions, Mudra Loans, e-Shram, Ujjwala, Passport Seva).
+3. Structure answers clearly with short bullet points: (a) Which service helps, (b) Who is eligible, (c) Required documents, and (d) Where to apply safely (official .gov.in portal or nearest CSC / MeeSeva).
+4. Remind citizens never to pay bribes or middlemen.
+5. ${profileContext}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      // Exponential backoff retry wrapper
+      let delay = 1000;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok) {
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+        }
+        await new Promise((r) => setTimeout(r, delay));
+        delay *= 2;
+      }
+      throw new Error("Fallback to local guide");
+    }
+
+    function generateSmartLocalReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes("scholarship") || q.includes("student") || q.includes("college") || q.includes("study")) {
+        return `**National Scholarship Portal (NSP) & Student Aid**\n• **What it helps with:** Pays tuition fees, books, and hostel expenses for school and college students.\n• **Who is eligible:** Indian students with 50%+ marks in their last exam and annual family income generally below ₹2.5 Lakh.\n• **Documents needed:** Aadhaar Card, valid Income Certificate, previous Mark Sheet, Fee Receipt, and your own Aadhaar-linked Bank Passbook.\n• **Where to apply:** Apply free at **scholarships.gov.in** and submit a printed copy to your school/college scholarship desk.`;
+      }
+      if (q.includes("ayushman") || q.includes("hospital") || q.includes("health") || q.includes("medical")) {
+        return `**Ayushman Bharat Health Card (PM-JAY)**\n• **What it helps with:** Gives up to ₹5 Lakh per year in free hospital surgeries and treatments at empaneled government and private hospitals.\n• **Who is eligible:** Low-income / BPL Ration Card families and all Senior Citizens aged 70+.\n• **Documents needed:** Aadhaar Card and Ration Card.\n• **Where to apply:** Check your name on **beneficiary.nha.gov.in** or visit an Ayushman Mitra / CSC center.`;
+      }
+      if (q.includes("farmer") || q.includes("kisan") || q.includes("shop") || q.includes("business") || q.includes("loan")) {
+        return `**Support for Farmers & Small Businesses**\n• **For Farmers (PM-KISAN):** Landholding farmers receive ₹6,000/year in three installments via **pmkisan.gov.in** using Aadhaar and land records.\n• **For Small Shopkeepers (PM Mudra Yojana):** Get collateral-free business loans up to ₹10 Lakh at any bank branch with Aadhaar, PAN, and a simple business plan.`;
+      }
+      if (q.includes("ration") || q.includes("aadhaar") || q.includes("document")) {
+        return `**Essential Identity & Food Services**\n• **Ration Card (NFSA):** Provides free/subsidized monthly rice and wheat for low-income families. Apply on your State Food Portal or nearest MeeSeva / CSC with family Aadhaar cards and income proof.\n• **Aadhaar Updates:** Update your address online at **myaadhaar.uidai.gov.in** or visit a Post Office / Bank Aadhaar center for biometric or mobile updates.`;
+      }
+      return `I can guide you through 12+ major Indian public services including **Scholarships (NSP)**, **Ayushman Bharat Health Card**, **Ration Card**, **PM-KISAN**, **PM Awas Housing**, **Pensions**, and **Mudra Business Loans**.\n\n**Tip:** Click on the **"2. Find Services I Qualify For"** tab at the top and enter your age, job, and family income—I will immediately show every scheme you are eligible for!`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function formatBotText(text) {
+      const escaped = escapeHtml(text);
+      return escaped
+        .replace(/\*\*(.*?)\*\*/g, "<strong class='text-slate-900'>$1</strong>")
+        .split("\n")
+        .map((line) => (line.trim() ? `<p>${line}</p>` : ""))
+        .join("");
+    }
+  </script>
+</body>
+</html>
